@@ -5,3 +5,4 @@ export default defineConfig({
   plugins: [react()],
   base: '/Gender-and-Sexuality-Reforms-in-Schools/',
 })
+//FIX THIS SHIT OH MY DAYS
