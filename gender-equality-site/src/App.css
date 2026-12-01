@@ -119,3 +119,16 @@ main section {
 .hero-link {
   z-index: 1;
 }
+
+.content-figure {
+  width: 100%;
+  max-width: 44rem;
+  margin: 1.25rem auto;
+}
+
+.content-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}

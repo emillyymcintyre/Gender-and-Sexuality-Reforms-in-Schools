@@ -1,17 +1,20 @@
 import React from 'react'
+import pictureBookLeads from './assets/picture-book-leads.png'
+import athleticsPhoto from './assets/baseball-and-softball-field.jpg'
+import safeSchoolMap from './assets/gender-discrimination-map.png'
 
 const sources = {
   gsa: ['Poteat et al. (2025), study of advocacy, school policies, and self-worth among GSA members', 'https://doi.org/10.1037/dev0002024'],
-  sexEd: ['Social Science Research Council, How Religion Made Modern Sex Ed', 'https://tif.ssrc.org/2020/08/21/how-religion-made-modern-sex-ed/'],
   policies: ['Movement Advancement Project, Safe School Laws', 'https://mapresearch.org/equality-map/safe-school-laws/'],
-  billard: ['Fourth Circuit, Billard v. Charlotte Catholic High School (2024)', 'https://law.justia.com/cases/federal/appellate-courts/ca4/22-1440/22-1440-2024-05-08.html'],
   lavy: ['Lavy and Sand, teacher bias and advanced course choices', 'https://www.nber.org/papers/w20909'],
   terrier: ['Terrier (2020), teacher bias and student achievement', 'https://doi.org/10.1016/j.econedurev.2020.101981'],
   books: ['Casey, Novick, and Lourenco (2021), gender representation in children’s books', 'https://doi.org/10.1371/journal.pone.0260566'],
-  bans: ['PEN America, Cover to Cover', 'https://pen.org/report/cover-to-cover/'],
   dress: ['U.S. Government Accountability Office, K–12 dress codes', 'https://www.gao.gov/assets/d23105348.pdf'],
-  sports: ['U.S. Government Accountability Office, public high school sports participation', 'https://www.gao.gov/assets/gao-17-754r.pdf'],
   bothell: ['U.S. Department of Education, Bothell High School athletics investigation', 'https://www.ed.gov/sites/ed/files/about/offices/list/ocr/docs/investigations/mor/e/10221018-a.pdf'],
+  coaches: ['Scheadler, Anderson-Butcher, and Bates (2025), college coaches and advocacy', 'https://doi.org/10.1037/dhe0000559'],
+  studentClub: ['Murphy et al. (2024), a student-led equity and inclusion club in sports', 'https://doi.org/10.1123/smej.2022-0059'],
+  keenan: ['Keenan (2017), Unscripting Curriculum', 'https://doi.org/10.17763/1943-5045-87.4.538'],
+  seedHistory: ['Wellesley Centers for Women, National SEED Project', 'https://www.wcwonline.org/Active-Projects/national-seed-project'],
   seed: ['National SEED Project, How SEED Seminars Work', 'https://nationalseedproject.org/how-seed-works/seminars'],
   fairport: ['Fairport SEED case study, Practices (Fall 2018)', 'https://saanys.org/wp-content/uploads/2014/09/fall2018.pdf#page=47'],
 }
@@ -30,83 +33,125 @@ function SourceLinks({ names }) {
 export default function SiteContent() {
   return (
     <main id="intro">
-      <h2>Who gets to feel included at school?</h2>
+      <h2>Who has the power to determine if a student feels included at school?</h2>
       <p>
-        Teachers shape who gets heard in class. Coaches and teammates shape who feels
-        welcome in sports. School leaders decide what rules are enforced and what
-        resources students can access. Together, these decisions affect whether
-        students feel like they belong.
+        Teachers, coaches, peers, and school policies all shape whether students feel included.
+        How can educators make clubs, sports, and other extracurriculars more welcoming to
+        students of all sexual orientations and gender identities?
       </p>
-      <dl>
-        <dt><strong>Gender identity</strong></dt>
-        <dd>A person’s own sense of their gender.</dd>
-        <dt><strong>Sexual orientation</strong></dt>
-        <dd>A person’s pattern of romantic or sexual attraction, if any.</dd>
-        <dt><strong>Equity</strong></dt>
-        <dd>Addressing barriers so students have a fair chance to participate and learn.</dd>
-      </dl>
+
+      <section>
+        <h2>Why is change needed?</h2>
+        <p>
+          A student’s sense of belonging is shaped by what happens outside the classroom, too.
+          School culture, support from staff, and opportunities for students to advocate for
+          themselves all matter.
+        </p>
+        <article>
+          <h3>Gender and Sexuality Alliances</h3>
+          <p>
+            GSAs give LGBTQ+ students space to connect with peers and advocate for themselves.
+            In a 2025 study, LGBTQ+ advocacy and inclusive school policies were linked to
+            students’ self-worth over the school year.
+          </p>
+          <SourceLinks names={['gsa']} />
+        </article>
+        <article>
+          <h3>How coaches influence team culture</h3>
+          <p>
+            In a study of college coaches, coaches described using team conversations to
+            advocate for LGBTQ+ inclusion. Schools can support coaches with the time and
+            resources to have those conversations and respond when students are excluded.
+          </p>
+          <SourceLinks names={['coaches']} />
+        </article>
+      </section>
 
       <section id="issues">
         <h2>Where inequality shows up</h2>
 
         <article>
-          <h3>Sexual orientation and school climate</h3>
+          <h3>Sexuality-Based Discrimination</h3>
           <p>
-            How a school responds to anti-LGBTQ+ comments can shape whether students
-            feel comfortable asking for help. What gets taught matters too. A
-            lesson about relationships can include examples involving LGBTQ+ people,
-            and school policies can give students a clear way to report harassment.
-            The history of sex education shows how religious ideas helped shape
-            what schools taught about sexuality.
+            Some states lack explicit statewide protections for LGBTQ+ students
+            against bullying, discrimination, or both.
           </p>
-          <p>
-            School climate also affects staff. Lonnie Billard, a teacher at Charlotte
-            Catholic High School, was dismissed after announcing plans to marry his
-            same-sex partner. In 2024, a federal appeals court ruled in the school’s
-            favor under the ministerial exception, which applies to certain roles
-            at religious institutions.
-          </p>
-          <SourceLinks names={['sexEd', 'policies', 'billard']} />
+          <ul>
+            <li>Discrimination can include being left out of a club or sports team because of your sexual orientation.</li>
+            <li>Protections against discrimination based on sexual orientation vary by state.</li>
+          </ul>
         </article>
 
         <article>
-          <h3>Gender bias in the classroom</h3>
+          <h3>Safe School Laws Map</h3>
+          <p>Use the anti-bullying and nondiscrimination tabs to compare state protections.</p>
+          <figure className="content-figure">
+          <a href="https://mapresearch.org/equality-map/safe-school-laws/">
+            <img
+              src={safeSchoolMap}
+              alt="Open the interactive Safe School Laws map to compare protections by state"
+              width={1956}
+              height={908}
+              loading="lazy"
+            />
+          </a>
+          <figcaption>Tap or click the map to explore state protections.</figcaption>
+        </figure>
+          <SourceLinks names={['policies']} />
+        </article>
+
+        <article>
+          <h3>Change? Help students lead</h3>
           <p>
-            Small classroom decisions add up. Who gets called on? Who gets time to
-            finish an answer? Who receives detailed feedback or encouragement to
-            try a harder class? The research discussed in our presentation describes
-            boys receiving more attention in some classrooms. A study by Lavy and
-            Sand linked teacher bias to girls being less likely to take advanced
-            math and science courses. It also describes settings
-            where boys received lower teacher-assigned grades relative to their
-            performance on blindly graded assessments. The pattern can vary with
-            the decision teachers are making.
+            Sport Helps Everyone Make Allies started in a university sport management program.
+            The student-led club gave members a place to discuss exclusion in sports, raise
+            awareness, and advocate for change. Support from the institution helped make
+            that work possible.
           </p>
-          <p>Discussed in the slides with reference to Sadker and Sadker, AAUW (1992), Lavy and Sand, and Camille Terrier.</p>
+          <SourceLinks names={['studentClub']} />
+        </article>
+
+        <article>
+          <h3>Teachers’ gender assumptions shape attention, grades, and choices</h3>
+          <ul>
+            <li><strong>Classroom attention.</strong> Observational research cited by Sadker and Sadker and AAUW found that boys received more attention, longer wait time, and more specific feedback.</li>
+            <li><strong>Advanced classes.</strong> Lavy and Sand found that teachers’ early gender biases affected girls’ later enrollment in advanced math.</li>
+            <li><strong>Grades.</strong> Terrier found that boys received lower teacher-assigned grades relative to their performance on blindly graded assessments.</li>
+          </ul>
           <SourceLinks names={['lavy', 'terrier']} />
         </article>
 
         <article>
-          <h3>Representation in books and lessons</h3>
-          <p>
-            In a study of 3,280 children’s books published between 1960 and 2020,
-            male protagonists were overrepresented. Other research in our slides
-            examines how books associate men with math and women with language and
-            the arts, and how textbooks depict women in stereotyped roles.
-          </p>
-      <p>
-            Access matters as much as what gets published. PEN America found that
-            about one quarter of the unique titles it documented as banned during
-            the 2023–24 school year included LGBTQ+ people or characters.
-            Emily Style’s idea of <em>windows and mirrors</em> gives teachers a way
-            to review their classroom materials. A mirror reflects a student’s
-            experiences. A window helps them understand someone else’s.
-          </p>
-          <SourceLinks names={['books', 'bans']} />
+          <h3>Teachers’ gender assumptions shape attention, grades, and choices</h3>
+          <ul>
+            <li><strong>Classroom attention.</strong> Observational research cited by Sadker and Sadker and AAUW found that boys received more attention, longer wait time, and more specific feedback.</li>
+            <li><strong>Advanced classes.</strong> Lavy and Sand found that teachers’ early gender biases affected girls’ later enrollment in advanced math.</li>
+            <li><strong>Grades.</strong> Terrier found that boys received lower teacher-assigned grades relative to their performance on blindly graded assessments.</li>
+          </ul>
+          <SourceLinks names={['lavy', 'terrier']} />
         </article>
 
         <article>
-          <h3>Dress codes and lost class time</h3>
+          <h3>Students learn about gender from who appears in the books</h3>
+          <ul>
+            <li>In a study of 3,280 children’s books published between 1960 and 2020, animal protagonists in fiction were about three times as likely to be male.</li>
+            <li>A study of 247 popular picture books for children under five found that among books with a single-gender lead, 94 starred boys and 48 starred girls (Lewis et al., 2022).</li>
+            <li>A study of 1,255 textbooks from 34 countries found that words referring to men appeared more than twice as often as words referring to women (PLOS One, 2024).</li>
+          </ul>
+          <figure className="content-figure">
+            <img
+              src={pictureBookLeads}
+              alt="Among picture books with a single-gender lead, 94 had boy leads and 48 had girl leads."
+              width={1296}
+              height={657}
+              loading="lazy"
+            />
+          </figure>
+          <SourceLinks names={['books']} />
+        </article>
+
+        <article>
+          <h3>Gender bias in school dress codes</h3>
           <p>
             The GAO estimated that about 90% of public school districts’ dress codes
             restricted at least one item typically worn by girls, compared with
@@ -120,79 +165,85 @@ export default function SiteContent() {
             about those rules. What expectations about gender do schools teach
             when they decide which clothes are acceptable?
           </p>
-          <SourceLinks names={['dress']} />
+          <SourceLinks names={['dress', 'keenan']} />
         </article>
 
         <article>
-          <h3>Athletics and extracurriculars</h3>
+          <h3>Gender inequity in school athletics</h3>
           <p>
-            In 2013–14, at U.S. public high schools that offered sports, the GAO
-            counted 34 sports participations per 100 enrolled girls and 43 per
-            100 enrolled boys. Students who played multiple sports could be counted
-            more than once.
+            If boys’ teams usually get first choice of gym time, girls’ teams may have to
+            practice later, when it can be harder for students to arrange a ride home.
+            Facilities matter, too. At Bothell High School, federal investigators found
+            lights at the boys’ baseball field and none at the girls’ softball field.
+            Lights affect when teams can play.
           </p>
-          <p>
-            Access also depends on what teams get. At Bothell High School in
-            Washington, federal investigators found lights at the boys’ baseball
-            competition field and none at the girls’ softball field. Coaches also
-            shape who feels welcome by setting expectations for how teammates
-            speak to each other and responding when someone is excluded.
-          </p>
-          <SourceLinks names={['sports', 'bothell']} />
+          <figure className="content-figure">
+          <img
+            src={athleticsPhoto}
+            alt="Baseball and softball fields"
+            width={800}
+            height={533}
+            loading="lazy"
+          />
+        </figure>
+          <SourceLinks names={['bothell']} />
         </article>
       </section>
 
       <section id="changes">
-        <h2>What schools can change</h2>
+        <h2>The reform: National SEED Project</h2>
 
         <article>
-          <h3>Support student-led groups</h3>
+          <h3>How SEED tries to change schools</h3>
           <p>
-            Gender and Sexuality Alliances (GSAs) give students a place to connect
-            and organize around issues that affect them. A 2025 study found that
-            LGBTQ+ advocacy and inclusive school policies were associated with
-            self-worth among young people in GSAs over the school year.
+            Peggy McIntosh founded the National SEED Project (Seeking Educational Equity
+            and Diversity) in 1987 at the Wellesley Centers for Women.
           </p>
+          <ol>
+            <li><strong>Train people who already work at the school.</strong> The National SEED Project trains educators to lead recurring seminars with colleagues.</li>
+            <li><strong>Look at daily decisions.</strong> Staff share experiences and discuss how assumptions about gender, race, and power shape school practices.</li>
+            <li><strong>Use what staff learn.</strong> Teachers, including PE teachers, can examine dress-code enforcement and how teams get practice time, equipment, and space.</li>
+          </ol>
           <p>
-            Schools can provide an adviser, a regular meeting space, and a way
-            for students to bring ideas to school leaders. At the college level,
-            the slides describe a student-led example called Sport Helps Everyone
-            Make Allies. The group gave students in a university sport management
-            program space to discuss exclusion in sports and advocate for change.
+            Emily Style’s idea of <em>windows and mirrors</em> asks educators to give students
+            chances to see their own experiences reflected in what they learn and to understand
+            experiences different from their own.
           </p>
-          <SourceLinks names={['gsa']} />
+          <SourceLinks names={['seed', 'seedHistory']} />
         </article>
 
         <article>
-          <h3>Give staff time to examine school practices</h3>
+          <h3>What SEED looked like in Fairport, New York</h3>
           <p>
-            The National SEED Project (Seeking Educational Equity and Diversity)
-            trains educators to lead recurring seminars with colleagues. Staff
-            share experiences and ask how assumptions about gender, race, and power
-            show up in curriculum and policies. A group could use that time to
-            review dress-code enforcement or examine how teams are assigned equipment
-            and practice space.
+            In 2015–16, three trained educators led monthly seminars with 13 teachers.
+            They discussed gender, sexual orientation, and other topics using readings,
+            videos, and personal stories. By 2018–19, paraprofessionals and office staff
+            could participate. Teachers pushed for the program and district leaders
+            supported its expansion.
           </p>
+          <SourceLinks names={['fairport']} />
+        </article>
+
+        <article>
+          <h3>How and where SEED has been used</h3>
           <p>
-            In Fairport, New York, three trained educators led a seminar with 13
-            teachers in 2015–16. By 2018–19, the district opened seminars to
-            paraprofessionals and office staff. Teachers pushed for the program,
-            and district leaders helped it expand.
+            The Wellesley Centers for Women reported that more than 1,800 educators had
+            trained as SEED leaders by 2008. A grant supported SEED groups in 18 high-need
+            public schools from 2011 to 2014. Expanding the program takes staff buy-in,
+            time for recurring seminars, and funding.
           </p>
-          <p>
-            Regular meetings give staff time to revisit problems and learn from
-            colleagues. They also require time, resources, and participation.
-            Fairport’s account documents wider staff participation, while changes
-            in student experiences, class removals, and athletic access still
-            needed evaluation.
-          </p>
-          <SourceLinks names={['seed', 'fairport']} />
+          <SourceLinks names={['seedHistory']} />
         </article>
       </section>
 
       <section id="progress">
-        <h2>How to tell if it’s working</h2>
-        <p>Compare what students experience before and after a school changes a policy or practice.</p>
+        <h2>What SEED can change, and what we’d measure</h2>
+        <p>
+          Recurring seminars give staff time to revisit problems and hear different perspectives.
+          That takes time, resources, and staff participation. Fairport documented expanded
+          staff participation, and the district was still working on a formal evaluation in 2018.
+        </p>
+        <p>To see whether school practices improve, compare student experiences before and after a change.</p>
         <ul>
           <li><strong>Belonging.</strong> Ask students whether they feel supported, know how to report harassment, and feel welcome joining a team or club.</li>
           <li><strong>Class time.</strong> Count informal dress-code removals as well as suspensions, and look for patterns by gender and race.</li>
@@ -203,7 +254,7 @@ export default function SiteContent() {
 
       <section id="sources">
         <h2>Sources</h2>
-        <p>Gender and Sexuality, a class presentation by Brooklyn, Daniel, Emily, and Vedika. Created using React and Javascript XML</p>
+        <p>Gender and Sexual Diversity, a class presentation by Brooklyn, Daniel, Emily, and Vedika.</p>
         <SourceLinks names={Object.keys(sources)} />
 
       </section>
