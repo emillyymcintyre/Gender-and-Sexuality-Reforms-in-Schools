@@ -1,0 +1,121 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #283618;
+  background: #fefae0;
+}
+
+a {
+  color: #bc6c25;
+}
+
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(to right, #283618, #606c38);
+  border-bottom: 2px solid #bc6c25;
+  box-shadow: 0px 4px 10px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+
+main {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  color: #dda15e;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem 1.25rem;
+  margin-left: auto;
+}
+
+.site-header a {
+  color: #fefae0;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block; /* Required for transform to work on inline text like <a> or <span> */
+  transition: transform 0.2s ease;
+}
+
+
+.site-header a:hover {
+  transform: scale(1.10); /* 1.15 = 15% larger */
+}
+
+main {
+  padding-block: 2rem 4rem;
+}
+
+main section {
+  margin-top: 3rem;
+  scroll-margin-top: 10rem;
+}
+
+.page-hero {
+  position: relative;
+  height: 80svh;
+}
+
+.page-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-link {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #aa4e1a;
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#intro {
+  scroll-margin-top: 10rem;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    #606c38 100%
+  );
+  pointer-events: none;
+}
+
+.hero-link {
+  z-index: 1;
+}
